@@ -31,3 +31,8 @@ All notable changes to this project will be documented in this file.
   install ImportExcel ahead of time, because the analyzer and report scripts still try to
   install it from PowerShell Gallery when it is missing. No changes to any function
   exported by the WARA PowerShell module. (#26)
+- Sync upstream commit `e207e59` (Azure/Well-Architected-Reliability-Assessment#199):
+  the GitHub Actions in `pestertests.yml` and `powershell.yml` are pinned to commit
+  SHAs, and those pins are kept. The `.github/dependabot.yml` the commit adds is
+  removed, because Dependabot is not wanted on this fork. No changes to any function
+  exported by the WARA PowerShell module. (#33)
