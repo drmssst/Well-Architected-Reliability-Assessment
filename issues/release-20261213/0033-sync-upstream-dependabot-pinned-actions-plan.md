@@ -139,7 +139,7 @@ are carried into the definition of done.
 
 #### Acceptance criteria
 
-- [ ] **D1.** The implement branch contains a merge commit whose second parent is exactly
+- [x] **D1.** The implement branch contains a merge commit whose second parent is exactly
   `e207e594024ae849e0032d482692fa6f7644fe97`, so
   `git merge-base --is-ancestor e207e594024ae849e0032d482692fa6f7644fe97 HEAD` succeeds
   and no other upstream commit is brought in.
@@ -150,11 +150,11 @@ are carried into the definition of done.
 - [ ] **D3.** `.github/dependabot.yml` does not exist at the branch tip, and
   `git log --oneline -- .github/dependabot.yml` lists both the upstream commit that added
   it and the deleting commit.
-- [ ] **D4.** `git diff e207e594024ae849e0032d482692fa6f7644fe97 HEAD -- .github/workflows`
+- [x] **D4.** `git diff e207e594024ae849e0032d482692fa6f7644fe97 HEAD -- .github/workflows`
   is empty, so the pins are exactly upstream's, and no workflow trigger changed.
 - [ ] **D5.** `git diff --stat <release-branch>...HEAD` lists exactly `CHANGELOG.md`,
   `.github/workflows/pestertests.yml` and `.github/workflows/powershell.yml`.
-- [ ] **D6.** `CHANGELOG.md` has one new `Patch` entry under `[Unreleased]` ending
+- [x] **D6.** `CHANGELOG.md` has one new `Patch` entry under `[Unreleased]` ending
   `(#33)`. It states that upstream commit `e207e59` was merged, that
   `.github/dependabot.yml` was removed, that the SHA pins were kept and that no function
   exported by the WARA PowerShell module changed.
@@ -200,20 +200,20 @@ owner decides to edit the workflow files or the pins during validation.
 Standard items:
 
 - [ ] All acceptance criteria verified
-- [ ] All affected documents updated
+- [x] All affected documents updated
 - [ ] All tests in Testing Requirements written and passing (none are new; the
   verification checks in Phase C are run instead)
-- [ ] Full PowerShell suite (`tools/Invoke-Pester.ps1 src/tests/`) green
+- [x] Full PowerShell suite (`tools/Invoke-Pester.ps1 src/tests/`) green
 - [ ] Manual smoke test passed (verify behavior against testbed artifacts, where
   applicable). No module behavior changes, so the manual checks are the owner's items
   below.
-- [ ] CHANGELOG entry added with correct classification
-- [ ] All modified Markdown files pass lint
+- [x] CHANGELOG entry added with correct classification
+- [x] All modified Markdown files pass lint
 - [ ] PR opened targeting the release branch
 
 Issue-specific items:
 
-- [ ] Dry-run `git merge-tree --write-tree` of
+- [x] Dry-run `git merge-tree --write-tree` of
   `e207e594024ae849e0032d482692fa6f7644fe97` against the release branch was clean before
   commit 1
 - [ ] Work stopped after both commits so the owner could validate and edit on the issue
