@@ -143,16 +143,16 @@ are carried into the definition of done.
   `e207e594024ae849e0032d482692fa6f7644fe97`, so
   `git merge-base --is-ancestor e207e594024ae849e0032d482692fa6f7644fe97 HEAD` succeeds
   and no other upstream commit is brought in.
-- [ ] **D2.** The two commits are in this order, with these subjects:
+- [x] **D2.** The two commits are in this order, with these subjects:
   `chore(#33): merge upstream commit e207e59`, then
   `chore(#33): remove Dependabot config brought in by e207e59`. The second commit's body
   states that the owner does not want Dependabot running on the fork.
-- [ ] **D3.** `.github/dependabot.yml` does not exist at the branch tip, and
+- [x] **D3.** `.github/dependabot.yml` does not exist at the branch tip, and
   `git log --oneline -- .github/dependabot.yml` lists both the upstream commit that added
   it and the deleting commit.
 - [x] **D4.** `git diff e207e594024ae849e0032d482692fa6f7644fe97 HEAD -- .github/workflows`
   is empty, so the pins are exactly upstream's, and no workflow trigger changed.
-- [ ] **D5.** `git diff --stat <release-branch>...HEAD` lists exactly `CHANGELOG.md`,
+- [x] **D5.** `git diff --stat <release-branch>...HEAD` lists exactly `CHANGELOG.md`,
   `.github/workflows/pestertests.yml` and `.github/workflows/powershell.yml`.
 - [x] **D6.** `CHANGELOG.md` has one new `Patch` entry under `[Unreleased]` ending
   `(#33)`. It states that upstream commit `e207e59` was merged, that
@@ -162,7 +162,7 @@ are carried into the definition of done.
   `git merge-base --is-ancestor e207e59 origin/<release-branch>` exits 0, and after the
   release ships, GitHub's compare of the fork's `main` with `Azure:main` shows 0 commits
   behind.
-- [ ] **D8.** The owner has confirmed that Dependabot version updates are off in
+- [x] **D8.** The owner has confirmed that Dependabot version updates are off in
   repository settings and that no Dependabot PR is open on the fork.
 
 #### D9. Sizing estimate
@@ -204,7 +204,7 @@ Standard items:
 - [ ] All tests in Testing Requirements written and passing (none are new; the
   verification checks in Phase C are run instead)
 - [x] Full PowerShell suite (`tools/Invoke-Pester.ps1 src/tests/`) green
-- [ ] Manual smoke test passed (verify behavior against testbed artifacts, where
+- [x] Manual smoke test passed (verify behavior against testbed artifacts, where
   applicable). No module behavior changes, so the manual checks are the owner's items
   below.
 - [x] CHANGELOG entry added with correct classification
@@ -216,11 +216,12 @@ Issue-specific items:
 - [x] Dry-run `git merge-tree --write-tree` of
   `e207e594024ae849e0032d482692fa6f7644fe97` against the release branch was clean before
   commit 1
-- [ ] Work stopped after both commits so the owner could validate and edit on the issue
+- [x] Work stopped after both commits so the owner could validate and edit on the issue
   branch before the PR was opened (owner replies)
 - [ ] Owner ran the `workflow_dispatch` of `pestertests.yml` on the pushed issue branch
-  and it completed (owner replies)
-- [ ] Owner confirmed Dependabot version updates are off in repository settings and that
+  and it completed (owner replies). **Skipped:** the fork has no GitHub Actions compute,
+  so the pinned workflows are first exercised when the release is PR'd into `main`.
+- [x] Owner confirmed Dependabot version updates are off in repository settings and that
   no Dependabot PR is open (owner replies)
 - [ ] The PR body tells the owner to merge with `gh pr merge <PR-N> --merge`, not the
   release skill's `--squash`
@@ -228,3 +229,28 @@ Issue-specific items:
   `git merge-base --is-ancestor e207e59 origin/<release-branch>` exits 0
 - [ ] After the release shipped, GitHub's compare of the fork's `main` with `Azure:main`
   shows 0 commits behind
+
+## Reflection
+
+**Estimate:** `XS`
+
+**Actual:** About right: the merge was clean and the deletion and CHANGELOG entry were
+trivial.
+
+**Drivers that materialised:**
+
+- Merge `e207e59` by SHA: the dry run was clean and the release branch equalled `main`,
+  so there was no conflict.
+- Verification steps: the most effort; the `workflow_dispatch` check could not be run
+  because the fork has no GitHub Actions compute, and was skipped.
+- Non-standard merge into the release branch: not yet exercised; it falls at the PR
+  step.
+
+**Surprises (not in sizing estimate):**
+
+- The fork has no GitHub Actions compute, so the pinned workflows are first exercised
+  when the release is PR'd into `main`.
+- Acceptance criteria D2, D3 and D5 could only be verified after commit 2, so
+  verification ran in two passes.
+
+**Revised size verdict:** Same size, `XS`.
