@@ -170,28 +170,28 @@ its own issue. No testbed artifact is involved.
 
 ### Acceptance criteria
 
-- [ ] **D1. Builders accept a null end time.** `New-WAFResourceRetirementObject` and
+- [x] **D1. Builders accept a null end time.** `New-WAFResourceRetirementObject` and
   `New-WAFOutageObject`, called with `-EndTime $null` and every other parameter set,
   return a `PSCustomObject` whose `EndTime` is exactly `''` and whose other properties are
   unchanged.
-- [ ] **D2. A present end time is unchanged.** With a real date the builders still return
+- [x] **D2. A present end time is unchanged.** With a real date the builders still return
   `EndTime` formatted `yyyy-MM-dd HH:mm:ss`, and the nine existing tests in
   `retirement.tests.ps1` and `outage.tests.ps1` pass without edits.
-- [ ] **D3. One open event no longer costs the call its results.** Given a response in
+- [x] **D3. One open event no longer costs the call its results.** Given a response in
   which one event has no `impactMitigationTime`, `Get-WAFResourceRetirement` and
   `Get-WAFOutage` each return an object for every event, in response order. The event
   without the property has `EndTime` `''` and the other keeps its formatted date.
-- [ ] **D4. The declaration is exactly the decided one.** In both modules `$EndTime` is
+- [x] **D4. The declaration is exactly the decided one.** In both modules `$EndTime` is
   `[Parameter(Mandatory = $true)] [AllowNull()] [Nullable[datetime]]`, so a call that omits
   `-EndTime` still fails to bind. The diff changes no other parameter declaration.
-- [ ] **D5. Nothing outside the declared scope changes.** The diff touches no query string,
+- [x] **D5. Nothing outside the declared scope changes.** The diff touches no query string,
   no `.psd1` file, no `wara.psm1`, no analyzer or reports file and no existing fixture.
   Every file it does touch is in the Affected documents or Affected source files tables.
-- [ ] **D6. Help and generated pages match the code.** `.PARAMETER EndTime` in both modules
+- [x] **D6. Help and generated pages match the code.** `.PARAMETER EndTime` in both modules
   says the value may be null when the event has not ended. The two regenerated pages show
   the new `-EndTime` syntax and the same help text, and no page other than those two
   changes.
-- [ ] **D7. The release record states the behaviour.** The `CHANGELOG.md` entry is under
+- [x] **D7. The release record states the behaviour.** The `CHANGELOG.md` entry is under
   `[Unreleased]` in `### Patch`, cites #32, says that `EndTime` is an empty string for an
   event with no mitigation time, and says that `New-WAFOutageObject` now accepts `$null`
   for `-EndTime`.
@@ -234,14 +234,14 @@ release, or if the generator output needs more than a review and discard of extr
 ### Definition of done
 
 - [ ] All acceptance criteria verified
-- [ ] All affected documents updated
-- [ ] All tests in Testing Requirements written and passing
-- [ ] Full PowerShell suite (`tools/Invoke-Pester.ps1 src/tests/`) green
+- [x] All affected documents updated
+- [x] All tests in Testing Requirements written and passing
+- [x] Full PowerShell suite (`tools/Invoke-Pester.ps1 src/tests/`) green
 - [ ] Manual smoke test passed (verify behavior against testbed artifacts, where applicable)
-- [ ] CHANGELOG entry added with correct classification
-- [ ] All modified Markdown files pass lint
+- [x] CHANGELOG entry added with correct classification
+- [x] All modified Markdown files pass lint
 - [ ] PR opened targeting the release branch
-- [ ] The two regenerated docs pages differ from the base only in `-EndTime` text, and any
+- [x] The two regenerated docs pages differ from the base only in `-EndTime` text, and any
   other page the generator rewrote was discarded
 - [ ] After the fix merges, the `docs(#32)` change that records `v1.0.6-eoa.3` in
   `FORK.md` is opened (D8)
