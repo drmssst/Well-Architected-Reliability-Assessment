@@ -243,7 +243,7 @@ release, or if the generator output needs more than a review and discard of extr
   `EndTime = ''` from both functions without throwing
 - [x] CHANGELOG entry added with correct classification
 - [x] All modified Markdown files pass lint
-- [ ] PR opened targeting the release branch
+- [x] PR opened targeting the release branch (#35)
 - [x] The two regenerated docs pages differ from the base only in `-EndTime` text, and any
   other page the generator rewrote was discarded
 - [ ] After the fix merges, the `docs(#32)` change that records `v1.0.6-eoa.3` in
