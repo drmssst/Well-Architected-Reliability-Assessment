@@ -116,7 +116,7 @@ Accept wildcard characters: False
 
 ### -EndTime
 
-The impact mitigation time of the retirement event.
+The impact mitigation time of the retirement event. It may be null when the event has not ended.
 
 ```yaml
 Type: DateTime

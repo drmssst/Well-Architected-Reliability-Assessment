@@ -36,3 +36,9 @@ All notable changes to this project will be documented in this file.
   SHAs, and those pins are kept. The `.github/dependabot.yml` the commit adds is
   removed, because Dependabot is not wanted on this fork. No changes to any function
   exported by the WARA PowerShell module. (#33)
+- Fix `Get-WAFResourceRetirement` and `Get-WAFOutage` throwing when an event has no
+  `impactMitigationTime`, as with a Service Health event that is still open. Such an
+  event now returns an object whose `EndTime` is an empty string, instead of ending the
+  call before it returns and losing the retirement data of every subscription in it.
+  `New-WAFOutageObject` now accepts `$null` for `-EndTime`. No function or parameter is
+  removed. (#32)

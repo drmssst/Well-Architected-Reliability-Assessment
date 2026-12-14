@@ -1,0 +1,47 @@
+{
+    "value": [
+        {
+            "id": "Microsoft.ResourceHealth/events/5VQW-BR0",
+            "name": "5VQW-BR0",
+            "type": "Microsoft.ResourceHealth/events",
+            "properties": {
+                "eventType": "ServiceIssue",
+                "status": "Active",
+                "title": "Open event without a mitigation time",
+                "summary": "<p>This event has not ended.</p>",
+                "description": "<p>This event has not ended, so the service sends no impactMitigationTime.</p>",
+                "header": "Your service might have been impacted by an Azure service issue",
+                "level": "Warning",
+                "impactStartTime": "2024-10-08T00:06:07.16Z",
+                "impact": [
+                    {
+                        "impactedService": "Azure Monitor"
+                    }
+                ],
+                "lastUpdateTime": "2024-10-10T07:24:17.828641Z"
+            }
+        },
+        {
+            "id": "Microsoft.ResourceHealth/events/6TQ4-9R0",
+            "name": "6TQ4-9R0",
+            "type": "Microsoft.ResourceHealth/events",
+            "properties": {
+                "eventType": "ServiceIssue",
+                "status": "Resolved",
+                "title": "Event with a mitigation time",
+                "summary": "<p>This event has an end time.</p>",
+                "description": "<p>This event has an impactMitigationTime.</p>",
+                "header": "Your service might have been impacted by an Azure service issue",
+                "level": "Warning",
+                "impactStartTime": "2024-10-08T00:06:07.16Z",
+                "impactMitigationTime": "2024-10-10T06:01:00Z",
+                "impact": [
+                    {
+                        "impactedService": "Automation"
+                    }
+                ],
+                "lastUpdateTime": "2024-10-10T07:24:17.828641Z"
+            }
+        }
+    ]
+}

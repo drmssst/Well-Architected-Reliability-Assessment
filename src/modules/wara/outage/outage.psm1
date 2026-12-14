@@ -187,7 +187,7 @@ function Get-WAFOutage {
     The impact start time of the outage event.
 
 .PARAMETER EndTime
-    The impact mitigation time of the outage event.
+    The impact mitigation time of the outage event. It may be null when the event has not ended.
 
 .PARAMETER Level
     The level of the outage event such as Warning, etc.
@@ -238,7 +238,8 @@ function New-WAFOutageObject {
         [datetime] $StartTime,
 
         [Parameter(Mandatory = $true)]
-        [datetime] $EndTime,
+        [AllowNull()]
+        [Nullable[datetime]] $EndTime,
 
         [Parameter(Mandatory = $true)]
         [string] $Level,
@@ -265,7 +266,7 @@ function New-WAFOutageObject {
         Status          = $Status
         LastUpdateTime  = $LastUpdateTime.ToString('yyyy-MM-dd HH:mm:ss')
         StartTime       = $StartTime.ToString('yyyy-MM-dd HH:mm:ss')
-        EndTime         = $EndTime.ToString('yyyy-MM-dd HH:mm:ss')
+        EndTime         = if ($null -eq $EndTime) { '' } else { $EndTime.ToString('yyyy-MM-dd HH:mm:ss') }
         Level           = $Level
         Title           = $Title
         Summary         = $Summary

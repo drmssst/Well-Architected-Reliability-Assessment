@@ -116,7 +116,7 @@ Accept wildcard characters: False
 
 ### -EndTime
 
-The impact mitigation time of the outage event.
+The impact mitigation time of the outage event. It may be null when the event has not ended.
 
 ```yaml
 Type: DateTime

@@ -84,6 +84,48 @@ Describe 'New-WAFOutageObject' {
             $result.Description | Should -BeExactly $expected.description
         }
     }
+
+    Context 'When EndTime is null' {
+        BeforeAll {
+            $outageDescriptionFilePath = "$PSScriptRoot/../data/outage/outageDescriptionData.txt"
+            $null = $outageDescriptionFilePath
+        }
+
+        BeforeEach {
+            $commonCmdletParams = @{
+                SubscriptionId  = '11111111-1111-1111-1111-111111111111'
+                TrackingId      = 'XXXX-XXX'
+                Status          = 'Active'
+                LastUpdateTime  = Get-Date -Year 2024 -Month 1 -Day 2 -Hour 3 -Minute 4 -Second 5
+                StartTime       = Get-Date -Year 2024 -Month 6 -Day 7 -Hour 8 -Minute 9 -Second 10
+                EndTime         = $null
+                Level           = 'Warning'
+                Title           = 'Mitigated - Storage Metrics UI Regression Impacting Non-Classic Storage Accounts in Azure Monitor'
+                Summary         = "<p><strong>What happened?</strong></p>"
+                Header          = 'Your service might have been impacted by an Azure service issue'
+                ImpactedService = 'Azure Monitor'
+                Description     = Get-Content $outageDescriptionFilePath -Raw
+            }
+        }
+
+        It 'Should return an OutageObject with an empty EndTime' {
+            $result = New-WAFOutageObject @commonCmdletParams
+
+            $result | Should -BeOfType [PSCustomObject]
+            $result.Subscription | Should -BeExactly $commonCmdletParams.SubscriptionId
+            $result.TrackingId | Should -BeExactly $commonCmdletParams.TrackingId
+            $result.Status | Should -BeExactly $commonCmdletParams.Status
+            $result.LastUpdateTime | Should -BeExactly $commonCmdletParams.LastUpdateTime.ToString('yyyy-MM-dd HH:mm:ss')
+            $result.StartTime | Should -BeExactly $commonCmdletParams.StartTime.ToString('yyyy-MM-dd HH:mm:ss')
+            $result.EndTime | Should -BeExactly ''
+            $result.Level | Should -BeExactly $commonCmdletParams.Level
+            $result.Title | Should -BeExactly $commonCmdletParams.Title
+            $result.Summary | Should -BeExactly $commonCmdletParams.Summary
+            $result.Header | Should -BeExactly $commonCmdletParams.Header
+            $result.ImpactedService | Should -BeExactly $commonCmdletParams.ImpactedService
+            $result.Description | Should -BeExactly $commonCmdletParams.Description
+        }
+    }
 }
 
 Describe 'Get-WAFOutage' {
@@ -185,6 +227,38 @@ Describe 'Get-WAFOutage' {
                 $result.ImpactedService | Should -BeExactly $expected.impactedService
                 $result.Description | Should -BeExactly $expected.description
             }
+        }
+    }
+
+    Context 'When an event has no impactMitigationTime' {
+        BeforeAll {
+            $moduleNameToInjectMock = 'outage'
+        }
+
+        It 'Should return both events and give the open event an empty EndTime' {
+            $restApiResponseFilePath = "$PSScriptRoot/../data/outage/restApiNullMitigationTimeResponseData.json"
+            $restApiResponseContent = Get-Content $restApiResponseFilePath -Raw
+
+            Mock Invoke-AzureRestApi {
+                return @{ Content = $restApiResponseContent }
+            } -ModuleName $moduleNameToInjectMock -Verifiable
+
+            $subscriptionId = '11111111-1111-1111-1111-111111111111'
+
+            $responseObjects = ($restApiResponseContent | ConvertFrom-Json -Depth 15).value
+
+            $results = Get-WAFOutage -SubscriptionIds $subscriptionId
+
+            Should -InvokeVerifiable
+            $results.Length | Should -BeExactly $responseObjects.Length
+
+            $results[0].Subscription | Should -BeExactly $subscriptionId
+            $results[0].TrackingId | Should -BeExactly $responseObjects[0].name
+            $results[0].EndTime | Should -BeExactly ''
+
+            $results[1].Subscription | Should -BeExactly $subscriptionId
+            $results[1].TrackingId | Should -BeExactly $responseObjects[1].name
+            $results[1].EndTime | Should -BeExactly $responseObjects[1].properties.impactMitigationTime.ToString('yyyy-MM-dd HH:mm:ss')
         }
     }
 }
