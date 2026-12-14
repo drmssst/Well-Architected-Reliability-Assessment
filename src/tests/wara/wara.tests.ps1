@@ -249,6 +249,8 @@ Describe 'Start-WARACollector' {
                 $script:driftResult = Start-WARACollector @parameters -WarningVariable collectedWarnings -WarningAction SilentlyContinue
                 $script:driftErrorCount = $Error.Count
                 $script:driftWarnings = @($collectedWarnings)
+                $script:driftWarnings | ForEach-Object { Write-Host ("DIAG-WARNING [{0}]: {1}" -f $_.GetType().FullName, ([string]$_ -replace '\s+', ' ')) }
+                Write-Host ("DIAG-ENV PS={0} OS={1}" -f $PSVersionTable.PSVersion, $PSVersionTable.OS)
             }
 
             It 'Should list the four vpnSites resources in skippedResources, sorted' {
