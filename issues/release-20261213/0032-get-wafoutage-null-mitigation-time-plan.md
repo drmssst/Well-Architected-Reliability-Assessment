@@ -237,7 +237,10 @@ release, or if the generator output needs more than a review and discard of extr
 - [x] All affected documents updated
 - [x] All tests in Testing Requirements written and passing
 - [x] Full PowerShell suite (`tools/Invoke-Pester.ps1 src/tests/`) green
-- [ ] Manual smoke test passed (verify behavior against testbed artifacts, where applicable)
+- [x] Manual smoke test passed (verify behavior against testbed artifacts, where applicable)
+  — no open event exists in any of the author's 135 subscriptions, so it was verified
+  by simulation: a real response with `impactMitigationTime` removed returned
+  `EndTime = ''` from both functions without throwing
 - [x] CHANGELOG entry added with correct classification
 - [x] All modified Markdown files pass lint
 - [ ] PR opened targeting the release branch
@@ -254,5 +257,43 @@ Notes on how the standard items apply to this issue:
 - *Manual smoke test* is the live check in Phase C. It is met when you reply that you ran
   it, or that you have no subscription with the open event, and it does not block the PR.
   No testbed artifact applies to this change.
+
+---
+
+## Reflection
+
+**Estimate:** `S`
+
+**Actual:** About right, slightly easier. The edits and tests went smoothly, and the only friction was the docs generator.
+
+**Drivers that materialised:**
+
+- Module edits in `outage.psm1` and `retirement.psm1`: low, as predicted. The same three
+  edits in each file.
+- Four new tests and two new fixtures: easier than the medium weight predicted. All four
+  passed first run, and reverting each module made exactly the two new cases in its test
+  file fail.
+- Regenerating the two docs pages: materialised. platyPS was not installed and
+  `Generate-Documentation.ps1` failed on the existing pages' `## OUTPUTS` section, so
+  fresh pages were generated to a temp folder and diffed. The type stays `DateTime`, so
+  only the help text was edited by hand, as the plan's fallback expected.
+- `CHANGELOG.md` and the post-merge `FORK.md` change: low. `FORK.md` is deferred as
+  planned.
+- Verification beyond the mocked tests: did not resolve. No open event exists in any of
+  135 subscriptions, so the check was a simulation, and the second-property risk stays
+  open.
+
+**Surprises (not in sizing estimate):**
+
+- The generator's parse failure on the existing pages' `## OUTPUTS` section is
+  pre-existing and affects anyone running it, so a follow-up issue may be worth raising.
+- AC D6 promised "the new `-EndTime` syntax", but the generator does not change it for
+  `Nullable[datetime]`.
+- The plan and investigation docs sat in `backlog/` although the milestone is
+  `release/20261213`, so they were moved.
+- The first `git push` needed `--set-upstream`.
+
+**Revised size verdict:** Same size, `S`. No upgrade to `M`, because the check found
+nothing that needed hardening.
 
 ---
