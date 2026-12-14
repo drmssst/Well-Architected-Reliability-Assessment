@@ -114,7 +114,7 @@ function Get-WAFResourceRetirement {
     The impact start time of the retirement event.
 
 .PARAMETER EndTime
-    The impact mitigation time of the retirement event.
+    The impact mitigation time of the retirement event. It may be null when the event has not ended.
 
 .PARAMETER Level
     The level of the retirement event such as Warning, etc.
@@ -165,7 +165,8 @@ function New-WAFResourceRetirementObject {
         [datetime] $StartTime,
 
         [Parameter(Mandatory = $true)]
-        [datetime] $EndTime,
+        [AllowNull()]
+        [Nullable[datetime]] $EndTime,
 
         [Parameter(Mandatory = $true)]
         [string] $Level,
@@ -192,7 +193,7 @@ function New-WAFResourceRetirementObject {
         Status          = $Status
         LastUpdateTime  = $LastUpdateTime.ToString('yyyy-MM-dd HH:mm:ss')
         StartTime       = $StartTime.ToString('yyyy-MM-dd HH:mm:ss')
-        EndTime         = $EndTime.ToString('yyyy-MM-dd HH:mm:ss')
+        EndTime         = if ($null -eq $EndTime) { '' } else { $EndTime.ToString('yyyy-MM-dd HH:mm:ss') }
         Level           = $Level
         Title           = $Title
         Summary         = $Summary

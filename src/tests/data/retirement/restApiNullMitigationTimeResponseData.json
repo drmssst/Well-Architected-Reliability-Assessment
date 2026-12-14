@@ -1,0 +1,49 @@
+{
+    "value": [
+        {
+            "id": "Microsoft.ResourceHealth/events/YG6T-SK8",
+            "name": "YG6T-SK8",
+            "type": "Microsoft.ResourceHealth/events",
+            "properties": {
+                "eventType": "HealthAdvisory",
+                "eventSubType": "EmergingIssues",
+                "status": "Active",
+                "title": "Open event without a mitigation time",
+                "summary": "<p>This event has not ended.</p>",
+                "description": "<p>This event has not ended, so the service sends no impactMitigationTime.</p>",
+                "header": "Your service might have been impacted by an Azure service issue",
+                "level": "Warning",
+                "impactStartTime": "2024-09-26T00:00:00Z",
+                "impact": [
+                    {
+                        "impactedService": "Azure Automanage"
+                    }
+                ],
+                "lastUpdateTime": "2024-09-30T21:42:38.9256869Z"
+            }
+        },
+        {
+            "id": "Microsoft.ResourceHealth/events/0K4F-9R0",
+            "name": "0K4F-9R0",
+            "type": "Microsoft.ResourceHealth/events",
+            "properties": {
+                "eventType": "HealthAdvisory",
+                "eventSubType": "Retirement",
+                "status": "Active",
+                "title": "Event with a mitigation time",
+                "summary": "<p>This event has an end time.</p>",
+                "description": "<p>This event has an impactMitigationTime.</p>",
+                "header": "Your service might have been impacted by an Azure service issue",
+                "level": "Warning",
+                "impactStartTime": "2024-09-26T00:00:00Z",
+                "impactMitigationTime": "2027-09-30T00:00:00Z",
+                "impact": [
+                    {
+                        "impactedService": "Azure Automanage"
+                    }
+                ],
+                "lastUpdateTime": "2024-09-30T21:42:38.9256869Z"
+            }
+        }
+    ]
+}
