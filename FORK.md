@@ -16,8 +16,18 @@ Fork versions are `<upstream version>-eoa.<N>`, for example `1.0.6-eoa.1`.
 | `v1.0.6-eoa.0` | `8683227` | Baseline. Identical to upstream `main` at that commit, which is the `v1.0.6` tag plus 8 upstream commits (formatting, exception handling, Office process handling and a `New-PPTFile` parameter fix in the analyzer and reports generator). |
 | `v1.0.6-eoa.1` | `acc78b5` | First fork release. Adds `skippedResources` (below). |
 | `v1.0.6-eoa.2` | `82118f5` | Removes the PowerShell Gallery version check from the three entry points (below). |
+| `v1.0.6-eoa.3` | `4b5d3c9` | An event with no `impactMitigationTime` no longer makes the retirement and outage builders throw (below). |
 
 ## Fork-only changes to the module
+
+### v1.0.6-eoa.3
+
+- `New-WAFResourceRetirementObject` and `New-WAFOutageObject` accept a null `-EndTime` and set `EndTime` to an empty string. A present value keeps the `yyyy-MM-dd HH:mm:ss` format.
+- `Get-WAFResourceRetirement` no longer throws `Cannot process argument transformation on parameter 'EndTime'` when an event has no `impactMitigationTime`, such as an open `EmergingIssues` event. The throw used to end the call before it returned, so the retirement data of every subscription in the call was lost. `Get-WAFOutage` is fixed the same way.
+- Consumers of the `retirements` array can now see an empty `EndTime` for an event that has not ended. The other parameters of the two builders still reject a null value.
+- No exported function is removed or renamed. `New-WAFOutageObject` now accepts `$null` for `-EndTime`.
+- Four new tests in `src/tests/retirement/retirement.tests.ps1` and `src/tests/outage/outage.tests.ps1` cover the null `EndTime` and a response with one open event.
+- Source: `src/modules/wara/retirement/retirement.psm1`, `src/modules/wara/outage/outage.psm1` (fork PR #35, issue #32).
 
 ### v1.0.6-eoa.2
 
